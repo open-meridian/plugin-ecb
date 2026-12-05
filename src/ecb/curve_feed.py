@@ -281,6 +281,7 @@ class CurveFeed:
             log.warning("the yield curves were not read: %s", failed)
             return None
         self.status.error = ""
+        await self.fx.alive(ECB_YC)
         outcome = None
         if read is not None:
             points, fetched, key = read

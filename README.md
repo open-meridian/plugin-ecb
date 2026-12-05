@@ -101,12 +101,14 @@ slice's `a-rate-fixing`, `a-same-day-revision` and `an-index-level` on €STR,
 and `a-curve-for-a-date` and `a-tenor-not-published` on the yield curves;
 every other case is about a kind of data the ECB never states -- a day's
 open, high, low and volume, a crypto asset, a venue, a security another
-source named, trades, quotes, settlement dates, outcomes, a stream, a bill's
+source named, trades, quotes, settlement dates, outcomes, a bill's
 two conventions, another source's curve point,
 and from contract v28 option chains, filings, holdings, dividends and
 ratings -- and is not presented, with why, as the suite lets it. Its feed
 delay is presented (ruling 518): each rate's age at the edge from its
-published time, reported.
+published time, reported. So is `records-a-datasets-liveness` (ruling 418):
+each poll the ECB answers, unchanged or not, records the liveness of the
+dataset it read, once a poll, and a failed poll records none.
 
 ## The terms, summarised
 

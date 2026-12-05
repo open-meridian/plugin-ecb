@@ -341,6 +341,7 @@ class EstrFeed:
             log.warning("€STR was not read: %s", failed)
             return None
         self.status.error = ""
+        await self.fx.alive(ECB_ESTR)
         outcome = None
         if read is not None:
             fixings, fetched, key = read

@@ -32,10 +32,10 @@ compounded index. For the euro area yield curves (curve_feed.py, `ecb_yc`):
 `a-tenor-not-published`, a tenor the ECB leaves out of a day no row. The
 ECB publishes no bill (one convention a point) and no single-point series
 that is another source's curve point, so those two curve cases are not
-presented, each with why. Nor are contract v27's
-`records-a-datasets-liveness` (the plugin polls hourly and streams nothing)
-and `queries-the-lake-within-bounds`, about trades from v27 (the plugin
-records none and asks the lake nothing). From contract v28
+presented, each with why. Contract v27's `records-a-datasets-liveness` is
+presented (ruling 418): each poll the ECB answers records the liveness of the
+dataset it read. `queries-the-lake-within-bounds`, about trades from v27, is
+not (the plugin records none and asks the lake nothing). From contract v28
 `reports-its-feed-delay` is presented (ruling 518): the current rates read
 unasked, each one's age at the edge from its published time; the chains,
 filings, holdings, dividends and ratings cases are about kinds the ECB never
@@ -74,7 +74,6 @@ NEVER = {
     "settlement dates": "records daily rates as published; never computes a settlement date",
     "outcomes": "the ECB rates currencies: no event contract, so no outcome",
     "disputed outcomes": "the ECB rates currencies: no event contract, so no outcome disputed",
-    "streams": "it polls the ECB's portal hourly; it streams nothing",
     # Contract v28 (ruling 602).
     "option chains": "the ECB rates currencies and publishes €STR: no option chain",
     "filings": "the ECB publishes reference rates: no company's filings",
@@ -306,6 +305,7 @@ def producers(tmp: Path) -> dict[str, Callable[[Recorder], Awaitable[None]]]:
         "a-curve-for-a-date": curves_read,
         "a-tenor-not-published": a_tenor_left_out,
         "reports-its-feed-delay": feed_delay(delayed),
+        "records-a-datasets-liveness": the_rates_read,
     }
 
 
@@ -313,11 +313,11 @@ def test_the_data_suite_passes(tmp_path: Path) -> None:
     report = run("data", producers(tmp_path), not_presented=NOT_PRESENTED, instance_id="ecb")
     assert report.passed, report.failures
     assert sorted(report.not_presented) == sorted(NOT_PRESENTED)
-    # The plugin's own sixteen -- stage 0's ten, the rates slice's five
-    # (three of €STR's, two of the curves') and v28's feed delay -- and the
-    # cases every suite holds that the SDK answers (contract v24's two,
-    # v26's event group).
-    assert len(report.passed_cases) == 16 + len(ANSWERED_BY_SDK)
+    # The plugin's own seventeen -- stage 0's ten, the rates slice's five
+    # (three of €STR's, two of the curves'), v27's liveness and v28's feed
+    # delay -- and the cases every suite holds that the SDK answers
+    # (contract v24's two, v26's event group).
+    assert len(report.passed_cases) == 17 + len(ANSWERED_BY_SDK)
     assert report.answered_by_sdk == list(ANSWERED_BY_SDK)
     assert "reads-a-calendar" in report.passed_cases
 
