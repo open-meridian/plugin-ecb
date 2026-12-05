@@ -287,4 +287,4 @@ async def test_each_currency_is_resolved_as_of_now(tmp_path: Path) -> None:
     await feed(tmp_path, plugin).check()
     assert asked and set(asked) == {int(AT.timestamp() * 1_000_000_000)}
     rows = {sent.row for sent in plugin.sent}
-    assert rows <= {"ResolveIdentifier", "RecordPrices", "ReadCalendar"}, rows
+    assert rows <= {"ResolveIdentifier", "RecordPrices", "ReadCalendar", "RecordLiveness"}, rows

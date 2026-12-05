@@ -159,6 +159,15 @@ class Feed(data.Role):
     def today(self) -> date:
         return frankfurt_day(_ns(self.now()))
 
+    async def alive(self, key: str) -> None:
+        """A poll the ECB answered is the dataset `key`'s sign of life (ruling
+        418), recorded once a poll. A refused liveness is said, and the poll
+        goes on."""
+        try:
+            await self.wants.liveness(key)
+        except meridian.MeridianError as refused:
+            log.warning("the liveness of %s was not recorded: %s", key, refused)
+
     def use(self, portal: Portal) -> None:
         """Read from `portal` from now on: sample data turned on or off."""
         if portal.mode != self.portal.mode:
@@ -289,6 +298,7 @@ class Feed(data.Role):
             log.warning("the current rates were not read: %s", failed)
             return None
         self.status.error = ""
+        await self.alive(ECB_FX)
         if read is None:
             await self.expect()
             return None

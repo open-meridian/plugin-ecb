@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+Each poll the ECB answers records its dataset's liveness, so "Last heard" shows when the ECB last answered.
+
 ## 0.6.1
 
 SDK 0.37.1: waits for a lost sidecar; a raw record kept from two threads at
@@ -142,8 +146,9 @@ Stage 1 of the ECB's data plugin, on open-meridian 0.32.3 (contract v27).
   seven records with their instruments under Records.
 - **The data suite's rates cases** presented on €STR (`a-rate-fixing`,
   `a-same-day-revision`, `an-index-level`); the curve cases, the stream's
-  liveness and the lake query (about trades from v27) not presented, with
-  why; the feed delay not presented until contract v28 (ruling 518).
+  liveness (presented from 0.6.2, on each answered poll) and the lake query
+  (about trades from v27) not presented, with why; the feed delay not
+  presented until contract v28 (ruling 518).
 - **The pins:** open-meridian 0.32.3 and its base image, core a5da59a's
   runtime and harness for the e2e, meridian 0.1.51 for the check. `ecb_fx`
   is unchanged.
