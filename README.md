@@ -12,12 +12,12 @@ instrument in the other currency, as the ECB quotes it; and the
 [euro area yield curves](https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_area_yield_curves/html/index.en.html),
 AAA and all ratings, their spot rates and par yields, as rates. It
 reads the ECB's Data Portal (SDMX), and holds the `data` role, a data
-plugin. This is release 0.6.0. How to set it up and use it is in
+plugin. This is release 0.7.0. How to set it up and use it is in
 [docs/](docs/README.md); how a plugin like it is built is documented at
 [open-meridian.dev](https://open-meridian.dev).
 
-It is built on the SDK it pins, `open-meridian==0.36.0`, which declares
-contract 30 (each dataset's terms in words and how a gap in it is
+It is built on the SDK it pins, `open-meridian==0.38.0`, which declares
+contract 31 (from contract 30, each dataset's terms in words and how a gap in it is
 recovered; from contract v29 its work one class for its role, registered
 with `meridian.run`). It is stages 0 and 1 of the ECB's data plugin (meridian-design
 `spec/a-public-rates-and-filings-data-plugin.md`, §8): the reference rates

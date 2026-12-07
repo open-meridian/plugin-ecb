@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.6.2
+## 0.7.0
 
-Each poll the ECB answers records its dataset's liveness, so "Last heard" shows when the ECB last answered.
+- SDK 0.38.0, contract 31: runs on a core of contract 31, which refuses older plugins.
+- Each poll the ECB answers records its dataset's liveness, so "Last heard" shows when the ECB last answered.
 
 ## 0.6.1
 
