@@ -87,7 +87,7 @@ through the deployment's MCP. The data role's figures are on its Summary.
     make ci-local                                  # lint, tests, plugin check, image, e2e: the pre-push gate
     make preview SHOTS=<dir>                       # each page in a browser with the kit, at 375, 582 and 1280 px
 
-`make e2e` runs it on core's plugin harness (core v27) beside a reading
+`make e2e` runs it on core's plugin harness (core v31) beside a reading
 plugin: the ECB's portal unreachable at first, then sample data reading the
 committed answer's last ten days, the rates read back in the right
 instruments, a past day wanted and recorded, a weekend day and a currency it
